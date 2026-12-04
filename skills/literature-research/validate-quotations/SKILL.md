@@ -25,6 +25,24 @@ Scan `SUMMARY_<TOPIC>.md` and extract every quotation and exact reference:
 For each, record: the quoted/claimed text, the cited paper (citation key/title),
 and the cited location.
 
+### 1b. Audit the statement-level traceability ledger (mandatory)
+Beyond the quotations, audit the **whole summary's factual-claim ledger** (from
+`create-summary` step 3b):
+
+- Walk every substantive factual claim in `SUMMARY_<TOPIC>.md` (solutions,
+  reported results, "X demonstrates Y" statements).
+- Check that each has a `[PAPER_KEY]` citation **or** is explicitly labeled as
+  the author's synthesis (e.g. "In our assessment…").
+- **Flag every orphan claim** — a factual statement with no key and no
+  synthesis label. An orphan claim is a traceability failure: tag it or remove
+  it. Record each as `ORPHAN` (and whether you tagged it or removed it).
+- Also check that each keyed claim's **wording matches the paper's evidence
+  type**: a claim must not overstate (e.g. report a case-study demonstration as
+  a proven general theorem). Mismatches are flagged `OVERSTATED` and corrected
+  to match the evidence.
+- Report the ledger verdict: how many claims were traceable vs orphaned,
+  and that no substantive statement is left untagged.
+
 ### 2. Confirm the paper exists (and was read)
 For each citation, confirm the paper is a **real, existing** paper and that you
 actually retrieved/read it (it must be in the corpus / you must have its text).
@@ -67,7 +85,12 @@ location reference.
   quotation; anything else is a paraphrase and must be labeled as such.
 - **Verify existence first, content second.** Confirm the paper is real and that
   you have it before checking the quote inside it.
-- **Fix in place and record.** The summary is corrected and the per-quote verdict
+- **Every claim is traceable, not just quotes.** The ledger audit fails on any
+  orphan factual claim (no paper key, no synthesis label), so the summary's
+  correctness is fully checkable.
+- **Claim strength matches evidence.** A claim's wording must not exceed the
+  paper's evidence type (proof vs case study vs position).
+- **Fix in place and record.** The summary is corrected and the per-item verdict
   is preserved as an audit trail.
 
 ## Verification ("Done when")
@@ -79,6 +102,9 @@ location reference.
   paraphrase; all false (`NOT FOUND`) quotes are removed.
 - No quote is attributed to a paper you never actually retrieved, and location
   references (page/section) are accurate.
+- **The traceability ledger passed**: no orphan factual claim remains (every
+  claim has a `[PAPER_KEY]` or a synthesis label), and no claim overstates its
+  paper's evidence type; `ORPHAN`/`OVERSTATED` cases were flagged and resolved.
 
 ## Pitfalls
 
@@ -88,3 +114,6 @@ location reference.
 - Don't skip the existence check — a plausible-sounding quote from a non-existent
   paper is the most dangerous fabrication.
 - Don't leave `UNVERIFIED` quotes unmarked; make the limitation explicit.
+- Don't overlook orphan claims just because they have no quotation marks — the
+  ledger audit covers every factual statement, so a tagged-but-keyless claim is
+  still a traceability failure.

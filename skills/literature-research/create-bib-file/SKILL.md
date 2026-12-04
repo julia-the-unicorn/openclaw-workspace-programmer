@@ -60,6 +60,13 @@ Rules:
   `INDEX_<TOPIC>.md`. Use the normalized concept names; note in a comment which
   are core vs side if that distinction matters to the consumer (e.g.
   `keywords = {core: attention; side: transformers}`).
+- **evidence (in a `note` field)**: record the paper's **evidence type(s)** here
+  so the machine-readable bibliography preserves the proof/case-study/position
+  nature of each paper. Use the value set from `search-paper` (formal-proof,
+  case-study, empirical-evaluation, survey, position/tool-proposal, benchmark);
+  a paper may carry several (e.g. `note = {evidence: case-study, benchmark;
+  abstract}`). Keep the source part you read (abstract/section/conclusion) so
+  the tag is verifiable.
 
 ### 4. Apply a consistent structure and header
 - Add a header `% ` comment block: the topic, the citation-key scheme, the
@@ -82,6 +89,9 @@ unvalidated `.bib`).
   completion, they do not replace it.
 - **Keywords encode the concept model.** Core concepts are keywords — this is what
   makes the `.bib` queryable by the survey's own concepts.
+- **Evidence is preserved in the bibliography.** Each entry's `note` records the
+  paper's evidence type(s) so the machine-readable corpus keeps the
+  proof/case-study/position distinction.
 - **One scheme, applied everywhere.** Predictable citation keys are part of the
   deliverable's quality.
 
@@ -93,7 +103,8 @@ unvalidated `.bib`).
   eprint) — missing default metadata is only ever a marked `TODO`, never a
   silent omission.
 - Each entry's citation key follows the declared scheme; `keywords` carry the
-  paper's core concepts (side concepts separated/tagged).
+  paper's core concepts (side concepts separated/tagged); a `note` records the
+  paper's **evidence type(s)** with the source part read.
 - No invented fields; missing metadata is empty or `TODO`.
 - `validate-citations` has been run (or a blocker to running it is recorded)
   and every default field was verified complete against an authoritative source.

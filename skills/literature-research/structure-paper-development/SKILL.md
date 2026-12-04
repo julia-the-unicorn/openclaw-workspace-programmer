@@ -37,6 +37,33 @@ Look for the classic developmental elements and label papers accordingly:
 For each core concept, trace its **lifecycle**: origin -> (turning points) ->
 current leading form. Note where concepts split, merge, or are superseded.
 
+### 3b. Promised vs achieved — differential analysis (mandatory)
+For **each paper** in the corpus, compare what it **promised** (its stated goals,
+research questions, claims — from abstract/intro) against what it **achieved**
+(what it actually demonstrated/evidenced — using the paper's evidence type(s)
+from `PAPERS_<TOPIC>.md`). Record:
+
+- **Promise**: the paper's stated goals / claimed contributions (quoted or
+  closely paraphrased with source: abstract / intro / §contributions).
+- **Achieved**: what it actually delivers, matched against its evidence type(s)
+  (formal proof vs case study vs empirical evaluation vs position-proposal vs
+  benchmark). E.g. a paper that *claims* a general soundness result but only
+  *demonstrates* it on two small case studies is `promised: general proof` /
+  `achieved: case-study demonstration`.
+- **Differential verdict**: `met` / `partially met` / `not met / not reached`.
+- **Blockers, when not reached**: for anything under-delivered, explain *why*
+  — e.g. `complexity` of the general case unmatched by the tooling,
+  `required-work` (the full construction was scoped out / left to future work),
+  `scope` (only a subset formalized), `missing-evaluation` (no empirical
+  backing), `unsound assumption` (the general case is open). This is a
+  **differentiated** analysis: it surfaces *where* and *why* each paper stops
+  short, not just an overall pass/fail.
+
+The whole corpus's differential analysis is collected into a **closure table**
+in `DEVELOPMENT_<TOPIC>.md` (see step 4): one row per paper — promise | achieved |
+verdict | blockers. This directly answers the survey's "what was promised vs
+achieved, and why not reached" question for every paper.
+
 ### 4. Persist
 Write `DEVELOPMENT_<TOPIC>.md`:
 - A **timeline** (date-ordered milestones: event/idea, year, key paper(s)).
@@ -45,6 +72,14 @@ Write `DEVELOPMENT_<TOPIC>.md`:
 - Per-core-concept **lifecycle** summaries (origin -> turning points -> leading
   form).
 - A "state of the art now" paragraph listing the current leading ideas.
+- The **promised-vs-achieved closure table** (from step 3b): per paper `promise`,
+  `achieved`, `verdict` (met / partially met / not met), and `blockers`
+  (complexity / required work / scope / missing evaluation / unsound
+  assumption).
+- A short **differential synthesis**: which claims in the field rest on solid
+  evidence (proof / evaluation) vs which are only proposed or demonstrated on
+  narrow cases — i.e. the survey's own "what is really settled vs what is
+  promised" net assessment.
 
 ## Principles
 
@@ -53,6 +88,12 @@ Write `DEVELOPMENT_<TOPIC>.md`:
 - **Structural, not just chronological.** "First, then, now" is only meaningful
   when labeled with *what kind* of step each milestone was (turning point,
   breakthrough, shift, etc.).
+- **Promised is compared to achieved.** Each paper's stated goals are set against
+  its actually-delivered evidence; unreached goals get a **blocker analysis**, so
+  the survey surfaces *where and why* claims stop short of their promise.
+- **Differential, not pass/fail.** The field is assessed claim-by-claim — which
+  results are proven, which are only demonstrated on narrow cases, which are
+  merely proposed — rather than a blanket "this works / this doesn't".
 - **The present is a leading idea, not a dead end.** The newest anchors define
   where the field is heading (feeds "where to go next").
 
@@ -63,6 +104,9 @@ Write `DEVELOPMENT_<TOPIC>.md`:
 - Every milestone (origin/turning point/shift/breakthrough/leading idea) is
   anchored to a specific dated paper or citation.
 - The "state of the art now" names concrete papers.
+- The **promised-vs-achieved closure table** is present with one row per paper
+  (promise / achieved / verdict / blockers), and a differential synthesis
+  distinguishes proven vs demonstrated-vs-claimed results.
 
 ## Pitfalls
 
@@ -73,3 +117,9 @@ Write `DEVELOPMENT_<TOPIC>.md`:
   and labeled by development step**.
 - Don't invent a "breakthrough" status; label it only with paper/citation
   evidence of its impact.
+- Don't record an under-delivered paper as simply "failed"; give the **blocker**
+  (complexity, required work, scope, missing evaluation), so the survey says
+  *why* a promise was not reached.
+- Don't read a case-study demonstration of a result as an achieved general
+  proof; the differential analysis must match achievement to the paper's
+  evidence type.

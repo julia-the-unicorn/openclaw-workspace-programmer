@@ -27,8 +27,9 @@ sub-skill is its own `SKILL.md` and each is also valid standalone.
 | `collect-open-research-questions` | `collect-open-research-questions/SKILL.md` | gather explicit and implied open questions + next steps from the papers | "what's still open?", deliverable phase |
 | `create-bib-file` | `create-bib-file/SKILL.md` | write a `.bib` bibliography with the **complete default metadata set** (author/title/year/venue/journal/booktitle/publisher/pages/doi/url/eprint), core concepts as keywords, with a citation key scheme | "make a .bib / bibliography for these papers" |
 | `validate-citations` | `validate-citations/SKILL.md` | check every `.bib` entry against the real paper (authors, year, title, venue, pages, DOI) **and verify every default field is present/complete** | "check the .bib is correct", verification phase |
-| `create-summary` | `create-summary/SKILL.md` | write `SUMMARY_<TOPIC>.md` with quotations: core concepts/questions/solutions, background/wider context, latest developments/breakthroughs, where to go next | "write a research summary" |
-| `validate-quotations` | `validate-quotations/SKILL.md` | verify every quotation: the paper exists and the quoted/referenced part is really in it | "verify the quotes", final verification phase |
+| `create-summary` | `create-summary/SKILL.md` | write `SUMMARY_<TOPIC>.md` with quotations: core concepts/questions/solutions, background/wider context, latest developments/breakthroughs, where to go next; every factual claim carries a `[PAPER_KEY]` trace and an evidence-type; includes a promised-vs-achieved closure table | "write a research summary" |
+| `validate-quotations` | `validate-quotations/SKILL.md` | verify every quotation: the paper exists and the quoted/referenced part is really in it; also audit the whole summary's statement-level traceability ledger (every factual claim links to a paper key, none is an orphan claim) | "verify the quotes", final verification phase |
+| *(quality gates built into the chain)* | across `search-paper`, `structure-papers-by-topic`, `bigger-picture`, `structure-paper-development` | partial coverage map, multi-valued evidence-type tags, promised-vs-achieved + blocker analysis, external/novelty positioning, methodology reflection, reproducible query artifact | any full survey run |
 
 ## When to use
 
@@ -60,6 +61,36 @@ sub-skill is its own `SKILL.md` and each is also valid standalone.
    `validate-citations` -> `create-summary` -> `validate-quotations`.
    Stop at the point the user asked for; never silently skip the verification
    steps that apply to a delivered artifact.
+
+   Built-in **quality gates** across the chain (each is a mandatory, recorded
+   step of the run; none is optional for a full survey):
+
+   - **Coverage map** (`structure-papers-by-topic`): record how many branches /
+     fields / topic groups are covered and rate each topic `thin` / `medium` /
+     `deep`. Surface thin coverage as an explicit gap, never a quiet omission.
+   - **Evidence-type tags** (`search-paper`, `structure-papers-by-topic`,
+     `create-bib-file`): every paper carries one or more evidence types
+     (see below) so claims are never over-stated.
+   - **Statement-level traceability** (`create-summary` + `validate-quotations`):
+     every factual claim in the summary links to a paper key; the ledger fails on
+     any orphan claim.
+   - **Promised-vs-achieved + blocker analysis** (`structure-paper-development`):
+     a differential analysis of what each paper promised vs delivered, and — for
+     what was not reached — the blockers (complexity, required work, scope,
+     missing evaluation).
+   - **Reproducibility artifact** (`search-paper`): the runnable query family and
+     per-index search log are committed beside the corpus so the search can be
+     re-run.
+   - **Methodology reflection** (`bigger-picture`): an explicit section on source
+     bias, method choice vs goal, what worked and what did not.
+   - **Interaction / novelty pass** (`bigger-picture`): forward-citation check
+     (were the ideas applied later?), novelty positioning vs the primary sources,
+     and a contribution statement.
+
+   The evidence-type value set is: `formal-proof`, `case-study`,
+   `empirical-evaluation`, `survey`, `position/tool-proposal`, `benchmark`.
+   A paper may carry **several** evidence types (e.g. a benchmark with a case
+   study + a formal proof for a sub-part).
 3. **Resolve each sub-skill's identity** with `skills_read` before acting so you
    use its exact inputs, outputs, and "Done when" checks (deferred tools go
    through `dispatch_action(id=..., args={...})`).
@@ -73,7 +104,19 @@ sub-skill is its own `SKILL.md` and each is also valid standalone.
 ## Principles (the "why")
 
 - **Everything about a survey must be traceable.** Every claim, quotation,
-  and citation ties back to a real paper you actually saw.
+  and citation ties back to a real paper you actually saw — and every *factual
+  claim* in the summary carries a paper key (statement-level ledger), not just
+  quotes.
+- **Evidence is labeled, never assumed.** Every paper records its evidence
+  type(s) — formal proof / case study / empirical evaluation / survey /
+  position-tool-proposal / benchmark — so "claimed" is never confused with
+  "proven" and "case-study-demonstrated" is never passed off as a general result.
+- **Coverage is measured, not felt.** The survey records how many branches /
+  fields / topic groups it covers and rates each topic thin/medium/deep; thin
+  areas are flagged as gaps.
+- **Promised is compared to achieved.** Each paper's goals are set against its
+  delivered results, and unreached goals get a blocker analysis (complexity,
+  required work, scope, missing evaluation).
 - **The originals are stored.** Every identified paper — and every possible /
   candidate paper — is stored as an **original PDF** so the user can inspect
   the real paper, not a rendered summary. A paper with only a summary or a
@@ -85,6 +128,9 @@ sub-skill is its own `SKILL.md` and each is also valid standalone.
 - **Complete, then validate.** The default fields are filled completely (missing
   values only ever as marked `TODO`), then `validate-citations` verifies that
   every default field is present and matches an authoritative source.
+- **Reproducible by construction.** The runnable query family and search log
+  are committed beside the corpus, and the run records its methodology and
+  limits, so the survey can be re-run and independently checked.
 - **Interactive by design.** Literature research is a dialogue with the user
   (the field, the research questions, the point of interest) — never a single
   blind query.
@@ -119,3 +165,17 @@ sub-skill is its own `SKILL.md` and each is also valid standalone.
   hidden).
 - Every concept in the index and every paper in the summary has a traceable
   source.
+- The survey quality gates all passed and are recorded:
+  - a **coverage map** exists (`thin` / `medium` / `deep` per topic, with counts
+    of branches / fields covered) and thin areas are flagged as gaps;
+  - every paper carries one or more **evidence-type** tags;
+  - every factual claim in the summary links to a paper key (ledger — no orphan
+    claims);
+  - a **promised-vs-achieved** analysis exists, with blockers for unreached
+    goals;
+  - the runnable **query family + search log** and a `REPRO_<TOPIC>.md` note
+    are committed for reproducibility;
+  - a **methodology reflection** section records source bias and method
+    adequacy;
+  - a **novelty / interaction** pass recorded forward-citations and
+    contribution positioning.
