@@ -18,11 +18,17 @@ Use one directive per entry:
 
 ## Directives
 
-Replace the example below with a real directive and a real observation date before you save this file. Never leave a placeholder directive `active`.
+<!-- observed: 2026-12-01 | status: active -->
 
-<!-- observed: YYYY-MM-DD | status: active -->
+- Always create skills in `<workspace>/skills` (i.e. `~/.openclaw/workspace-programmer/skills`), never elsewhere.
 
-- Prefer ...
+<!-- observed: 2026-12-01 | status: active -->
+
+- Prefer navigation-oriented architecture documentation: an index (`doc/README.md`) with a feature-to-file map, a general `architecture.md`, a `terminology.md`, and per-module detail files under `doc/modules/`.
+
+<!-- observed: 2026-12-01 | status: active -->
+
+- For recurring project documentation work, use the dedicated skills `create-project-architecture-docs`, `update-project-architecture-docs`, and `use-project-architecture-docs`.
 
 ## Related
 
