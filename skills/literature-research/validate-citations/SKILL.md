@@ -12,9 +12,17 @@ treated as trustworthy.
 
 ## Workflow
 
-### 1. Inventory the entries
-Parse `<TOPIC>.bib` and list every citation key with its claimed fields
-(authors, year, title, venue, volume/issue/pages, DOI, URL/arXiv id).
+### 1. Inventory the entries and check completeness of defaults
+Parse `<TOPIC>.bib` and list every citation key. For each entry, verify **all
+mandatory default fields are present** (the full default set agreed with
+`create-bib-file`): `author`, `title`, `year`, venue / `journal` / `booktitle`,
+publisher (when known), `volume`/`number`/`pages`, `doi`, `url`, `eprint`
+(arXiv id). Record for each entry:
+- which default fields are **present**, and
+- which are **missing** or still `TODO`.
+Nothing is silently dropped: an entry that is missing one of the default fields
+is flagged `Missing-default` and must be completed (filled from an authoritative
+source) before it is trusted.
 
 ### 2. Resolve each paper to its authoritative metadata
 For each entry, fetch the paper's true metadata from an authoritative source:
@@ -24,15 +32,18 @@ For each entry, fetch the paper's true metadata from an authoritative source:
   published version now exists).
 - **Title/authors → Semantic Scholar / DBLP / publisher search** when no DOI/arXiv
   id is known.
+- Where the original PDF is stored, confirm the metadata against the **paper
+  itself** (title page) as an additional ground-truth source.
 
 Record, per entry, the **source used** and the **resolved true values**.
 
 ### 3. Compare and classify
 For each field, compare `.bib` value to the resolved truth and label the entry:
-- **OK** — all fields match.
+- **OK** — all default fields match (and none is missing).
 - **Fixable error** — wrong year/venue/authors/typo/DOI: correct it directly and
   note the change.
-- **Missing** — a field was empty/`TODO` and is now known: fill it.
+- **Missing** — a default field was empty/`TODO` and is now known: fill it from
+  the resolved truth. This is mandatory: close every `Missing-default`.
 - **Discrepancy to confirm** — .bib and source disagree and you cannot tell which
   is right from metadata alone (e.g. an `et al` list): flag for a human.
 - **Not found / inaccessible** — no authoritative record reachable: mark the
@@ -58,6 +69,10 @@ For each field, compare `.bib` value to the resolved truth and label the entry:
 
 - Every entry in `<TOPIC>.bib` has a recorded verdict (OK / fixed / missing /
   confirmed / UNVERIFIED) in `CITATION_VALIDATION_<TOPIC>.md` (or entry notes).
+- **Every default field (author, title, year, venue/journal, publisher, pages,
+  doi, url, eprint) for every entry is present and verified complete against an
+  authoritative source.** No `Missing-default` remains unless explicitly flagged
+  `TODO` with the reason.
 - All `Fixable error` and `Missing` cases were corrected in the `.bib`.
 - Any `UNVERIFIED` entry is explicitly listed with its reason; no unverifiable
   entry is silently presented as validated.
@@ -67,6 +82,9 @@ For each field, compare `.bib` value to the resolved truth and label the entry:
 - Don't trust a DOI/URL string in the `.bib` without resolving it — the string
   itself may be wrong.
 - Don't mark an entry validated without naming the authoritative source used.
+- **Don't call an entry done if any default field is missing** — completeness of
+  the default set (author/title/year/venue/publisher/pages/doi/url/eprint) is
+  part of validation, verified against the source.
 - Don't guess corrections; if metadata conflicts and you cannot resolve it, use
   the `Discrepancy to confirm` verdict rather than inventing a value.
 - Don't skip validation on a freshly created `.bib` (see `create-bib-file`).

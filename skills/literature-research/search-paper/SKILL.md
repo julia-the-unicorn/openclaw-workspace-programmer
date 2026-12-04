@@ -86,14 +86,44 @@ sort the index by (sub-)topic or year so it is navigable. Persist it as
 `PAPERS_<TOPIC>.md` (and later from the concept index / `.bib` if extended
 papers are included there).
 
-### 5. Handle paywalls and gaps
+### 5. Store every identified paper as an original PDF (mandatory)
+
+The user must be able to inspect the **original paper** for every identified
+paper, including possible/candidate papers — not a rendered summary. So for
+**each** paper that makes it into the relevant set or the extended paper
+collection, **download and save the original paper itself as a PDF**:
+
+- Save to a dedicated papers directory, e.g. `papers/<slug>.pdf`, under the
+  survey output location (e.g. `work/<topic>/papers/`). Use a stable filename
+  (short slug or arXiv id).
+- **Fetch the original document** from its authoritative source:
+  - arXiv preprint → `https://arxiv.org/pdf/<id>` (reliable, no bot challenge).
+  - OpenAccess DOI → download the publisher/author PDF when reachable.
+  - If a channel is bot-blocked (e.g. ACM returns 403 to scripts, Springer
+    serves a JS challenge) and no browser is available, record that honestly
+    and try the arXiv mirror / open-access copy; otherwise list it under
+    blocked-with-reason (below).
+- **Verify the download** is a real PDF (e.g. starts with `%PDF`), not an HTML
+  error/challenge page; a non-PDF download is **not** a stored paper.
+- Record the storage status per paper in `PAPERS_<TOPIC>.md` (and the extended
+  index): `stored-pdf` / `blocked` (with the exact reason) / `pending-user`.
+- Keep a `PAPERS_MANIFEST` or `STORAGE_<TOPIC>.md` noting, for every paper in
+  the corpus, whether the original PDF was stored or why it could not be
+  fetched (ACM-403, Spring-js-challenge, no-OA/paywalled, SSRN/account-gated,
+  no-fetchable-identifier for serial-only records). Be honest: never claim a
+  paper is stored when only an HTML/challenge page or a summary was obtained.
+
+### 6. Handle paywalls and gaps
 
 - If a relevant paper is behind a **paywall**, do not guess or fabricate its
   content. Ask the user to provide it (upload / a copy / a legal open version)
-  and record it as `[pending-user-provided]`.
+  and record it as `pending-user-provided` / `[pending-user-provided]`.
+- The PDF-preferences above still apply: a paywalled paper is still recorded
+  (with its DOI/arXiv id) but marked `blocked` and handed to the user; the
+  user is asked to supply the original PDF.
 - Note the same for any key paper you cannot retrieve at all.
 
-### 6. Persist the search output
+### 7. Persist the search output
 
 Write two artifacts (topic normalized to a short slug, e.g. `attention`):
 
@@ -129,6 +159,9 @@ relevant papers, and `PAPERS_<TOPIC>.md` links to the extended index).
 - If candidates exceeded the shortlist size: `EXTENDED_PAPERS_INDEX_<TOPIC>.md`
   exists, indexing every non-relevant paper that was retained, with the reason
   it was set aside and how to promote it back.
+- **The original PDF of every relevant and candidate paper is stored in
+  `papers/` (verified `%PDF`), or its non-storage is recorded with an exact
+  reason** (blocked / pending-user). None is silently missing.
 - Paywalled papers are marked and the user asked to provide them.
 
 ## Pitfalls
@@ -141,5 +174,9 @@ relevant papers, and `PAPERS_<TOPIC>.md` links to the extended index).
 - Don't treat a paywall as the end — convert it into an explicit user ask.
 - Don't include a paper you never actually retrieved (viewed), especially later
   when quoting or citing it.
+- Don't store a non-PDF (HTML error/challenge page) as if it were the paper;
+  verify `%PDF` and reject/delete bogus files.
+- Don't ship a corpus where only summaries exist — store the originals, and
+  where that is impossible, record the exact reason in the manifest.
 - Prefer `web_search` / `web_fetch` / `skills_search`-style tools over guessing
   URLs; if no search tool is configured, report the blocker and ask the user.

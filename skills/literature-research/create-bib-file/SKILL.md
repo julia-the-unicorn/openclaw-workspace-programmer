@@ -27,12 +27,34 @@ Preferred, human/sortable:
 Fallbacks when collisions occur: append a letter (`smith2024attentionb`) or use
 venues. State the scheme in the `.bib` header comment so it is reproducible.
 
-### 3. Write accurate fields
-For each entry fill (from the real paper/citation metadata):
-- `author` (full list or `et al` per style), `title`, `year`, `venue`/`journal`
-  /`booktitle`, `volume`/`number`/`pages`, `publisher`, `doi`, `url`, `eprint`
-  (arXiv id). Do **not** invent values you don't have — leave a field empty or
-  mark it `TODO` rather than guess.
+### 3. Write complete, accurate default fields (mandatory)
+
+Every entry **must carry the full default information set** so the bibliography
+is self-contained and citable. For each entry fill **all** of these default
+fields from the real paper / authoritative citation metadata:
+
+| Default field | Notes |
+| --- | --- |
+| `author` | full author list (or `et al` per style) |
+| `title` | exact paper title |
+| `year` | publication / publication year |
+| venue / journal / `booktitle` | where it was published (journal, conference proceedings, or arXiv/preprint marker) |
+| publisher (when known) | venue publisher (ACM/Springer/IEEE/...) |
+| `volume`/`number`/`pages` | when the published version provides them |
+| `doi` | DOI when the paper has one |
+| `url` | stable / DOI or open-access URL |
+| `eprint` (arXiv id) | for preprints |
+
+Rules:
+- **Completeness:** every default field must be present and filled. Do not emit
+  an entry missing a default field *silently* — anything missing is a marked
+  `TODO`, never a silent omission.
+- **Accuracy over guessing:** if a value cannot be established from an
+  authoritative source, fill it with `TODO` and a comment naming what is
+  missing, so `validate-citations` can close it — never invent a value (no
+  made-up DOI/pages/year/venue).
+- Source the fields from the paper metadata itself (the stored original PDF,
+  the publisher page, Crossref, arXiv, DBLP), not from memory.
 - **`keywords`**: insert the paper's **core concepts** (and, separated, its side
   concepts if useful) as comma-separated terms taken from `CONCEPTS_<TOPIC>.md` /
   `INDEX_<TOPIC>.md`. Use the normalized concept names; note in a comment which
@@ -54,6 +76,10 @@ unvalidated `.bib`).
 ## Principles
 
 - **Accurate over complete.** Better a `TODO` than a fabricated DOI/pages/venue.
+- **Complete defaults come first.** The full default set (author, title, year,
+  venue/journal, publisher, pages, doi, url, eprint) is mandatory for every
+  entry so the `.bib` is self-contained and citable; `TODO` marks block
+  completion, they do not replace it.
 - **Keywords encode the concept model.** Core concepts are keywords — this is what
   makes the `.bib` queryable by the survey's own concepts.
 - **One scheme, applied everywhere.** Predictable citation keys are part of the
@@ -62,14 +88,22 @@ unvalidated `.bib`).
 ## Verification ("Done when")
 
 - `<TOPIC>.bib` exists, parses as valid BibTeX, with every corpus paper present.
+- **Every entry has all default fields filled** (author, title, year, venue /
+  journal / booktitle, publisher when known, volume/number/pages, doi, url,
+  eprint) — missing default metadata is only ever a marked `TODO`, never a
+  silent omission.
 - Each entry's citation key follows the declared scheme; `keywords` carry the
   paper's core concepts (side concepts separated/tagged).
 - No invented fields; missing metadata is empty or `TODO`.
-- `validate-citations` has been run (or a blocker to running it is recorded).
+- `validate-citations` has been run (or a blocker to running it is recorded)
+  and every default field was verified complete against an authoritative source.
 
 ## Pitfalls
 
 - Don't guess `doi`/`pages`/`year`; missing -> verify via `validate-citations`.
+- **Don't ship a `.bib` whose entries are missing default fields (author, title,
+  year, venue/journal, publisher, pages, doi, url, eprint). Complete the default
+  set for every entry and then validate it — an incomplete `.bib` is not done.**
 - Don't put a single generic keyword list on all entries; keywords should reflect
   each paper's own concept tags.
 - Don't mix citation-key styles; inconsistencies break automated citation.
