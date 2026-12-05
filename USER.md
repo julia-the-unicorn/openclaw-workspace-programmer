@@ -30,6 +30,10 @@ Use one directive per entry:
 
 - For recurring project documentation work, use the dedicated skills `create-project-architecture-docs`, `update-project-architecture-docs`, and `use-project-architecture-docs`.
 
+<!-- observed: 2026-12-04 | status: active -->
+
+- Never try to inspect PNG images for rendering/verification; use SVG output instead (the host has no rasterizer and PNGs cannot be visually confirmed, while SVGs can be verified by checksum/diff).
+
 ## Related
 
 - [Agent workspace](/concepts/agent-workspace)
