@@ -1,0 +1,68 @@
+{
+  "models": [
+    {
+      "id": "gemma2:9b",
+      "name": "Gemma 2 9B",
+      "reasoning": false,
+      "input": [
+        "text"
+      ],
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 8192,
+      "maxTokens": 4096,
+      "thinkingLevelMap": {
+        "off": "false",
+        "minimal": null,
+        "low": null,
+        "medium": null,
+        "high": null,
+        "xhigh": null,
+        "max": null
+      },
+      "compat": {
+        "supportsTools": true,
+        "supportsUsageInStreaming": true,
+        "supportsJsonSchemaResponseFormat": true
+      },
+      "contextTokens": 8192
+    },
+    {
+      "id": "gemma4:latest",
+      "name": "Gemma 4 (E4B)",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 131072,
+      "maxTokens": 8192,
+      "thinkingLevelMap": {
+        "off": "false",
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "max",
+        "max": "max"
+      },
+      "compat": {
+        "supportsTools": true,
+        "supportsUsageInStreaming": true,
+        "supportsJsonSchemaResponseFormat": true
+      },
+      "contextTokens": 131072
+    }
+  ]
+}

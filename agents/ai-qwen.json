@@ -1,0 +1,98 @@
+{
+  "models": [
+    {
+      "id": "qwen2.5:7b",
+      "name": "Qwen 2.5 7B",
+      "reasoning": false,
+      "input": [
+        "text"
+      ],
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 131072,
+      "maxTokens": 8192,
+      "thinkingLevelMap": {
+        "off": "false",
+        "minimal": null,
+        "low": null,
+        "medium": null,
+        "high": null,
+        "xhigh": null,
+        "max": null
+      },
+      "compat": {
+        "supportsTools": true,
+        "supportsUsageInStreaming": true,
+        "supportsJsonSchemaResponseFormat": true
+      },
+      "contextTokens": 131072
+    },
+    {
+      "id": "qwen2.5:14b",
+      "name": "Qwen 2.5 14B",
+      "reasoning": false,
+      "input": [
+        "text"
+      ],
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 131072,
+      "maxTokens": 8192,
+      "thinkingLevelMap": {
+        "off": "false",
+        "minimal": null,
+        "low": null,
+        "medium": null,
+        "high": null,
+        "xhigh": null,
+        "max": null
+      },
+      "compat": {
+        "supportsTools": true,
+        "supportsUsageInStreaming": true,
+        "supportsJsonSchemaResponseFormat": true
+      },
+      "contextTokens": 131072
+    },
+    {
+      "id": "qwen3.6:latest",
+      "name": "Qwen 3.6 (35B)",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 262144,
+      "maxTokens": 16384,
+      "thinkingLevelMap": {
+        "off": "false",
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "max",
+        "max": "max"
+      },
+      "compat": {
+        "supportsTools": true,
+        "supportsUsageInStreaming": true,
+        "supportsJsonSchemaResponseFormat": true
+      },
+      "contextTokens": 262144
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "models": [
+    {
+      "id": "inkling-2-mini:latest",
+      "name": "Inkling 2 Mini (26B)",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 1048576,
+      "maxTokens": 8192,
+      "thinkingLevelMap": {
+        "off": "false",
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "max",
+        "max": "max"
+      },
+      "compat": {
+        "supportsTools": true,
+        "supportsUsageInStreaming": true,
+        "supportsJsonSchemaResponseFormat": true
+      },
+      "contextTokens": 1048576
+    },
+    {
+      "id": "mimo-v2.6:latest",
+      "name": "MiMo-V2.6 Distill Qwen 9B",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 262144,
+      "maxTokens": 8192,
+      "thinkingLevelMap": {
+        "off": "false",
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "max",
+        "max": "max"
+      },
+      "compat": {
+        "supportsTools": true,
+        "supportsUsageInStreaming": true,
+        "supportsJsonSchemaResponseFormat": true
+      },
+      "contextTokens": 262144
+    },
+    {
+      "id": "lfm3:latest",
+      "name": "LFM3-1.7B",
+      "reasoning": true,
+      "input": [
+        "text"
+      ],
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 262144,
+      "maxTokens": 8192,
+      "thinkingLevelMap": {
+        "off": "false",
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "max",
+        "max": "max"
+      },
+      "compat": {
+        "supportsTools": true,
+        "supportsUsageInStreaming": true,
+        "supportsJsonSchemaResponseFormat": true
+      },
+      "contextTokens": 262144
+    }
+  ]
+}
