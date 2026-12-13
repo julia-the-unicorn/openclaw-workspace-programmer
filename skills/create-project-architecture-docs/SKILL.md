@@ -6,9 +6,8 @@ description: Create navigation-oriented architecture documentation for an arbitr
 # Create Project Architecture Documentation
 
 Produce a **navigation-oriented** documentation set that lets a reader find where
-to work in a project **without reading the whole codebase**. This generalises the
-process used for `contract-chameleon` (see `work/contract-chameleon/doc/` as a
-reference example).
+to work in a project **without reading the whole codebase**. Deliver the docs
+under the target project's own `doc/` directory (never a hard-coded path).
 
 ## When to use
 
